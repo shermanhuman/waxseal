@@ -262,7 +262,7 @@ rules CI enforces, and [AGENTS.md](AGENTS.md) for the commands.
 A release bumps `internal/version/version.go` once, in its own PR into `rc`
 before `sugar release` cuts it; feature PRs carry no bump. The release helper
 `go run ./scripts/release <major|minor|patch>` bumps, commits and tags the current checkout, so it
-must not run inside a PR or after the bump has landed: it would bump again.
+isn't used in this flow: on a candidate checkout its tag would publish unreleased code.
 After the owner merges the release PR into `main`, Sugarhouse tags the merge
 commit with that version; `release.yml` runs E2E before GoReleaser.
 
