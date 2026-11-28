@@ -35,8 +35,10 @@ KUBECONFIG="${WAXSEAL_E2E_KUBECONFIG:?dedicated kubeconfig required}" go test -t
 
 ## Releases
 
-Follow [Preparing a release](README.md#preparing-a-release): bump
-`internal/version/version.go` in the PR and publish only when separately
-authorized. Do not run `go run ./scripts/release` in a PR or to publish its
-already-bumped version: it bumps, commits and tags the current checkout. Breaking CLI
-changes bump the minor version while below 1.0.
+PRs go into `rc` and carry no version bump. Before a release, one PR into
+`rc` bumps `internal/version/version.go` (breaking CLI changes bump the minor
+while below 1.0); then `sugar release shermanhuman/waxseal --version X.Y.Z` (the bumped
+version) cuts it. Once the
+owner merges the release PR into `main`, Sugarhouse tags it, which starts
+`release.yml`. Never run `go run ./scripts/release`: it bumps, commits and tags
+the current checkout. See [Preparing a release](README.md#preparing-a-release).
