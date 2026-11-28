@@ -259,14 +259,14 @@ rules CI enforces, and [AGENTS.md](AGENTS.md) for the commands.
 
 ### Preparing a release
 
-A PR bumps `internal/version/version.go` once. The release helper
+A release bumps `internal/version/version.go` once, in its own PR into `rc`
+before `sugar release` cuts it; feature PRs carry no bump. The release helper
 `go run ./scripts/release <major|minor|patch>` bumps, commits and tags the current checkout, so it
-must not run inside a PR or after an already-bumped PR to publish that version:
-it would bump again. After merge, a separately authorized publication tags the
-reviewed merge commit with that version; `release.yml` runs E2E before
-GoReleaser. Merging a PR does not itself authorize tagging or publishing.
+isn't used in this flow: on a candidate checkout its tag would publish unreleased code.
+After the owner merges the release PR into `main`, Sugarhouse tags the merge
+commit with that version; `release.yml` runs E2E before GoReleaser.
 
-Only when publication is explicitly requested, substitute the reviewed merge SHA
+To tag by hand (only when Sugarhouse can't, and the owner asks), substitute the release's merge SHA
 and its version in these commands (the `v` prefix triggers the release workflow):
 
 ```sh
